@@ -12,6 +12,8 @@ plugins {
     alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.ktlint)
     id("io.gitlab.arturbosch.detekt") version "1.23.6"
+    alias(libs.plugins.google.services)
+    alias(libs.plugins.firebase.crashlytics)
 }
 
 ktlint {
@@ -34,8 +36,6 @@ detekt {
     // point to your custom config defining rules to run, overwriting default behavior
     config.setFrom("$projectDir/config/detekt.yml")
 //    baseline = file("$projectDir/config/baseline.xml") // a way of suppressing issues before introducing detekt
-    alias(libs.plugins.google.services)
-    alias(libs.plugins.firebase.crashlytics)
 }
 
 val keystorePropertiesFile = rootProject.file("keystore.properties")
